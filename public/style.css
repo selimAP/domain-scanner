@@ -1,0 +1,55 @@
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f4f4f4);--soft:light-dark(#5c5c5c,#a8a8a8);--line:light-dark(#d4d4d4,#333);--red:#e4002b;--redtext:light-dark(#c90026,#ff5c75)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif}
+header,main{padding-inline:max(4vw,16px)}
+header{background:var(--red);color:#fff;padding-block:28px 24px}
+h1{margin:0 0 24px;font-size:20px;font-weight:700}
+h2{margin:0;font-size:20px}
+#ask label{display:block;font-size:clamp(30px,4.6vw,52px);font-weight:800;font-stretch:112%;line-height:1.05;margin-bottom:18px}
+.ask-row{display:flex;gap:10px;flex-wrap:wrap}
+.ask-row input{flex:1 1 280px;height:60px;padding:0 18px;border:0;background:#fff;color:#111;font:500 20px Archivo,Arial,sans-serif}
+.ask-row input::placeholder{color:#6b6b6b}
+button{font:700 16px Archivo,Arial,sans-serif;min-height:44px;padding:0 18px;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer;border-radius:0}
+.ask-row button{height:60px;padding:0 28px;background:#111;border-color:#111;color:#fff}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+header :focus-visible{outline-color:#fff}
+.examples{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:10px}
+.examples button{border:0;padding:0;color:#fff;font-weight:500;text-decoration:underline;text-underline-offset:4px;text-align:left}
+main{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(28px,5vw,72px);padding-block:32px 64px;align-items:start}
+#filters{display:grid;gap:16px}
+#filters label,legend{font-size:14px;font-weight:600}
+fieldset{border:0;margin:0;padding:0}
+legend{padding:0;margin-bottom:6px}
+#filters input:not([type=checkbox]),select{display:block;width:100%;height:44px;margin-top:4px;padding:0 10px;font:400 16px Archivo,Arial,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair legend{grid-column:1/-1}
+.check{display:flex;align-items:center;gap:10px;min-height:44px}
+input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--red)}
+#tlds{display:flex;flex-wrap:wrap;gap:6px}
+#tlds label{position:relative;cursor:pointer}
+#tlds input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#tlds span{display:flex;align-items:center;height:44px;padding:0 11px;border:1px solid var(--soft);font-weight:500}
+#tlds input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+#tlds input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+.board-head{display:flex;justify-content:space-between;align-items:end;gap:16px;border-top:6px solid var(--ink);padding-top:12px}
+#count{margin:0;font-size:24px;font-weight:700}
+#count strong{font-size:clamp(56px,8vw,104px);font-weight:800;font-stretch:112%;line-height:.95;font-variant-numeric:tabular-nums}
+.actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:end}
+#bar{height:6px;margin:14px 0 10px;background:var(--line)}
+#bar i{display:block;height:100%;width:0;background:var(--red)}
+#status,#detail{margin:0;overflow-wrap:anywhere}
+#status{font-weight:600}
+#detail{color:var(--soft);min-height:1.5em;font-variant-numeric:tabular-nums}
+#results{list-style:none;margin:18px 0 0;padding:0}
+#results li{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2px 16px;border-top:1px solid var(--line);padding:8px 0}
+#results li:last-child{border-bottom:1px solid var(--line)}
+.name{font-size:clamp(24px,3vw,34px);font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.name span{color:var(--redtext)}
+.name small{display:block;font-size:14px;font-weight:500;color:var(--soft)}
+.row-actions{display:flex;gap:18px}
+.row-actions>*{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;font-weight:600;font-size:15px;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+input:disabled,select:disabled{opacity:.45}
+#more{margin-top:18px}
+.note{margin:24px 0 0;max-width:66ch;color:var(--soft);font-size:15px}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}main section{order:-1}.ask-row button{flex:1 1 100%}}

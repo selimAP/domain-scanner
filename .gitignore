@@ -1,0 +1,16 @@
+node_modules/
+*.log
+nohup.out
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.claude/
+
+# System and editor files
+.DS_Store
+.idea/
+.vscode/
